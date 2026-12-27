@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" />
+  <title>ShopifyTax2027 — Offline Shopify Tax &amp; 2027-01 API Auditor</title>
+  <meta name="description" content="Model Shopify Tax's Jan 1 lifetime 100K threshold (Basic–Plus rates &amp; 5K cap) &amp; separate cross-version abandonedCheckoutUrl from 2027-01 API shifts offline." />
+  <link rel="canonical" href="https://tlf2232003-lgtm.github.io/shopify-tax-2027/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ShopifyTax2027: Offline Shopify Tax 2027 &amp; Admin API Auditor" />
+  <meta property="og:description" content="Check Basic/Grow/Advanced vs Plus rates, legacy 5,000/yr region caps, and separate Jan 1 abandonedCheckoutUrl enforcement from 2027-01 version-gated changes." />
+  <meta property="og:url" content="https://tlf2232003-lgtm.github.io/shopify-tax-2027/" />
+  <meta property="og:image" content="https://tlf2232003-lgtm.github.io/shopify-tax-2027/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ShopifyTax2027: Offline Shopify Tax 2027 &amp; Admin API Auditor" />
+  <meta name="twitter:description" content="Check Basic/Grow/Advanced vs Plus rates, legacy 5,000/yr region caps, and separate Jan 1 abandonedCheckoutUrl enforcement from 2027-01 version-gated changes." />
+  <meta name="twitter:image" content="https://tlf2232003-lgtm.github.io/shopify-tax-2027/og-image.png" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "ShopifyTax2027",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web Browser (100% Offline)",
+        "url": "https://tlf2232003-lgtm.github.io/shopify-tax-2027/",
+        "description": "100% offline calculator for Shopify Tax's January 1, 2027 lifetime 100,000 global sales threshold (Basic/Grow/Advanced and Shopify Plus rates, 0.99 per-order cap, legacy 5,000/region annual cap) and local scanner for Shopify Admin API 2027-01 and cross-version abandonedCheckoutUrl rules.",
+        "offers": {
+          "@type": "Offer",
+          "price": "24",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does the January 1, 2027 Shopify Tax 100,000 threshold change work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Starting January 1, 2027, legacy stores created before May 13, 2026 no longer have their 100,000 free threshold (USD/EUR/GBP/CAD by store billing currency) reset annually; it becomes a lifetime cumulative global sales threshold per store. Stores created on or after May 13, 2026 were already lifetime cumulative with no annual cap."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the Shopify Tax fee rates and caps for Basic/Grow/Advanced vs Shopify Plus?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Once over 100,000 lifetime global sales, fees apply only to orders in tax-collection-enabled regions calculated by Shopify Tax (including $0 tax-exempt item orders; non-tax-enabled regions and externally imported orders are excluded). Basic/Grow/Advanced: 0.35% US, 0.25% EU/UK/Canada. Shopify Plus: 0.25% US, 0.15% EU/UK/Canada. Per-order cap is 0.99. Legacy stores created before May 13, 2026 with annual revenue under $25M USD retain a 5,000 annual per-region cap."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do all Shopify Admin API 2027-01 breaking changes take effect on January 1, 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Removing automaticDiscounts, removing marketCurrencySettingsUpdate, rejecting orderCreate / POST /orders.json source identifiers over 255 characters, and making REST Gift Card line_item_id read-only apply only when upgrading to API version 2027-01 or newer (apps staying on 2026-10 do not break on January 1). However, abandonedCheckoutUrl requiring all 4 Level 2 Protected Customer Data permissions applies across all supported versions (Dec 1, 2026 for public apps; Jan 1, 2027 for non-public apps)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge accent">100% Offline Browser Tool</span>
+      <span class="badge ok">Zero Upload &middot; No Shopify API Key</span>
+      <span class="badge">Strict CSP: connect-src 'none'</span>
+    </div>
+
+    <h1>Shopify Tax 2027 Lifetime Threshold Calculator &amp; Admin API 2027-01 Auditor</h1>
+    <p class="subtitle">
+      Model Shopify Tax's <strong>January 1, 2027</strong> lifetime <code>100,000</code> threshold (including Basic/Grow/Advanced &amp; Shopify Plus rates, <code>0.99</code> per-order cap, and legacy <code>5,000</code>/region cap) and scan local code offline for <strong>Admin API <code>2027-01</code></strong> vs. cross-version <code>abandonedCheckoutUrl</code> changes.
+    </p>
+
+    <div class="fact-strip">
+      <div class="fact-box">
+        <strong>Jan 1, 2027 &mdash; Lifetime 100,000 Threshold</strong>
+        Stores created <strong>before 2026-05-13</strong> lose annual resets on <code>2027-01-01</code> (lifetime cumulative per store across all channels, gift cards, tax-exempt items, shipping &amp; tax). Stores created <code>&ge; 2026-05-13</code> were already lifetime cumulative.
+      </div>
+      <div class="fact-box">
+        <strong>Rates &amp; Caps (USD / EUR / GBP / CAD)</strong>
+        Basic/Grow/Adv: <code>0.35%</code> US, <code>0.25%</code> EU/UK/CA. <strong>Shopify Plus</strong>: <code>0.25%</code> US, <code>0.15%</code> EU/UK/CA. Max <code>0.99</code>/order. Legacy stores (<code>&lt; 2026-05-13</code> &amp; <code>&lt; $25M</code> USD/yr) keep a <code>5,000</code>/yr per-region cap.
+      </div>
+      <div class="fact-box">
+        <strong>Admin API 2027-01 (Upgrade-Gated)</strong>
+        <code>automaticDiscounts</code>, <code>marketCurrencySettingsUpdate</code>, <code>source_identifier &gt; 255</code>, and REST Gift Card <code>line_item_id</code> read-only apply <em>only when upgrading to 2027-01+</em> (staying on <code>2026-10</code> does not break on Jan 1).
+      </div>
+      <div class="fact-box">
+        <strong>Cross-Version Cutoff: abandonedCheckoutUrl</strong>
+        Requires all 4 Level 2 Protected Customer Data permissions (name, email, phone, address) across <em>all</em> versions: Public apps <strong>2026-12-01</strong>; non-public apps <strong>2027-01-01</strong> (Partner custom apps default-granted; merchant custom apps need Grow+).
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <!-- Left: Store Cohort & Plan -->
+      <section class="card" aria-labelledby="tax-inputs-heading">
+        <h2 id="tax-inputs-heading">1. Shopify Tax 2027 Store &amp; Sales Inputs</h2>
+        <p class="muted">Calculated per individual store in your store's billing currency. No data leaves your browser.</p>
+
+        <div class="row">
+          <div>
+            <label for="storeCohort">Store Creation Date</label>
+            <select id="storeCohort">
+              <option value="legacy">Before 2026-05-13 (Legacy store)</option>
+              <option value="new">On or after 2026-05-13 (Already lifetime, no annual cap)</option>
+            </select>
+          </div>
+          <div>
+            <label for="planTier">Shopify Plan</label>
+            <select id="planTier">
+              <option value="standard">Basic / Grow / Advanced</option>
+              <option value="plus">Shopify Plus</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:10px;">
+          <div>
+            <label for="region">Tax-Enabled Region &amp; Currency</label>
+            <select id="region">
+              <option value="US">United States (USD $)</option>
+              <option value="EU">European Union (EUR &euro;)</option>
+              <option value="UK">United Kingdom (GBP &pound;)</option>
+              <option value="CA">Canada (CAD C$)</option>
+            </select>
+          </div>
+          <div>
+            <label for="under25m">Annual Store Revenue</label>
+            <select id="under25m">
+              <option value="yes">Under $25M USD / yr</option>
+              <option value="no">$25M USD / yr or more (no 5,000 annual cap)</option>
+            </select>
+          </div>
+        </div>
+
+        <h3>Cumulative Threshold &amp; 2027 Order Breakdown</h3>
+        <div class="row">
+          <div>
+            <label for="priorLifetimeSales">Prior Lifetime Global Sales (all channels, gift cards, shipping, tax)</label>
+            <input type="number" id="priorLifetimeSales" min="0" step="5000" value="120000" />
+          </div>
+          <div>
+            <label for="avgOrderValue">Avg Order Value (for 0.99/order cap)</label>
+            <input type="number" id="avgOrderValue" min="1" step="10" value="100" />
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:10px;">
+          <div>
+            <label for="taxableRegionSales">2027 Tax-Enabled Region Sales (incl. $0 tax-exempt item orders)</label>
+            <input type="number" id="taxableRegionSales" min="0" step="5000" value="50000" />
+          </div>
+          <div>
+            <label for="excludedSales">2027 Non-Tax-Enabled + External Imported Orders (unbilled)</label>
+            <input type="number" id="excludedSales" min="0" step="5000" value="15000" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="btnPresetLegacy50k">Preset: Legacy $50K US (&ge;$100K prior)</button>
+          <button type="button" id="btnPresetPlusHighAov">Preset: Plus High-AOV ($500 AOV hits 0.99 cap)</button>
+          <button type="button" id="btnPresetCrossing">Preset: Crossing 100K Mid-2027</button>
+        </div>
+      </section>
+
+      <!-- Right: Live Tax Fee Output -->
+      <section class="card" aria-labelledby="tax-results-heading">
+        <h2 id="tax-results-heading">2. Estimated 2027 Shopify Tax Fees</h2>
+        <div class="kpi-grid" id="taxKpiGrid"></div>
+        <div id="taxAlertContainer" style="margin-top:12px;"></div>
+        <div class="table-wrap" style="margin-top:12px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Value</th>
+              </tr>
+            </thead>
+            <tbody id="taxDetailBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Part B: Admin API 2027-01 & abandonedCheckoutUrl Scanner -->
+    <section class="card" aria-labelledby="api-scan-heading" style="margin-bottom:20px;">
+      <h2 id="api-scan-heading">3. Local Admin API <code>2027-01</code> &amp; <code>abandonedCheckoutUrl</code> Scanner (Zero Upload)</h2>
+      <p class="muted">
+        Paste GraphQL/REST code or import local files. Findings strictly separate <strong>Cross-Version Cutoff</strong> (<code>abandonedCheckoutUrl</code> Level 2 Protected Customer Data) from <strong>Upgrade-Gated <code>2027-01</code></strong> changes (safe on <code>2026-10</code> until you upgrade). Any <code>shpat_*</code> / <code>X-Shopify-Access-Token</code> secrets are auto-redacted.
+      </p>
+      <textarea id="codeInput" rows="7" placeholder="Paste Shopify GraphQL queries, REST calls, or app scripts..."></textarea>
+      <div class="btn-row">
+        <button type="button" id="btnLoadApiSample">Load Synthetic Sample Code</button>
+        <button type="button" id="btnClearApi">Clear Code</button>
+        <label class="badge" style="cursor:pointer;">
+          Import Local Files (Multi-select)
+          <input type="file" id="apiFileInput" multiple accept=".js,.ts,.jsx,.tsx,.py,.rb,.php,.go,.graphql,.gql,.json,.txt" style="display:none;" />
+        </label>
+      </div>
+      <div id="apiFileStatus" class="muted" style="margin-top:8px;"></div>
+
+      <div class="kpi-grid" id="apiKpiGrid" style="margin-top:12px;"></div>
+      <div class="table-wrap" style="margin-top:12px;">
+        <table>
+          <thead>
+            <tr>
+              <th>File : Line</th>
+              <th>Timing Track</th>
+              <th>Rule</th>
+              <th>Redacted Snippet</th>
+              <th>Migration Action</th>
+            </tr>
+          </thead>
+          <tbody id="apiFindingsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pro Offline Export Pack -->
+    <section class="card pro-box" aria-labelledby="pro-heading" style="margin-bottom:20px;">
+      <h2 id="pro-heading">Pro Offline Merchant &amp; Dev Pack <span id="proPriceBadge" class="pill custom">Pro $24 one-time</span></h2>
+      <p class="muted">
+        Export a redacted <strong>Markdown Tax &amp; API Audit Report (.md)</strong>, <strong>JSON Scenario &amp; Findings Snapshot (.json)</strong>, and <strong>2027 Shopify Deadlines Calendar (.ics)</strong> (Jan 1 lifetime threshold &amp; non-public app <code>abandonedCheckoutUrl</code> cutoff). 100% local.
+      </p>
+      <div class="row" id="proUnlockRow">
+        <div>
+          <label for="unlockCode">Pro Unlock Code (<code>SHTX-PRO-XXXX</code>)</label>
+          <input type="text" id="unlockCode" placeholder="SHTX-PRO-XXXX" autocomplete="off" />
+        </div>
+        <div style="display:flex; align-items:flex-end; gap:8px;">
+          <button type="button" id="btnUnlockPro">Unlock Pro</button>
+          <a id="checkoutLink" href="https://soldevtools.sell.app" target="_blank" rel="noopener noreferrer" class="badge accent" style="text-decoration:none; padding:9px 12px;">Get Offline Pro Bundle</a>
+        </div>
+      </div>
+      <div id="proStatus" class="muted" style="margin-top:8px;"></div>
+      <div class="btn-row">
+        <button type="button" id="btnExportMd" disabled>Export Redacted Audit (.md)</button>
+        <button type="button" id="btnExportJson" disabled>Export Snapshot (.json)</button>
+        <button type="button" id="btnExportIcs" disabled>Export 2027 Deadlines (.ics)</button>
+      </div>
+    </section>
+
+    <!-- Verified FAQ & Official Sources -->
+    <section class="card faq" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Verified Official Rules &amp; Sources</h2>
+      <details open>
+        <summary>Does every $50K/yr merchant automatically go from $0 to $175 in Shopify Tax fees?</summary>
+        <p>No. Per <a href="https://help.shopify.com/en/manual/taxes/shopify-tax/pricing" target="_blank" rel="noopener noreferrer">Shopify Tax Pricing</a>, "$50K going from $0 to $175" occurs only when a store was created before 2026-05-13, is on a non-Plus plan (0.35% US rate), has already reached $100K in lifetime global sales, makes 100% of those $50K sales in tax-collection-enabled US states, and has no single order hitting the $0.99 per-order cap. Shopify Plus merchants pay 0.25% US / 0.15% EU/UK/CA, and orders in non-tax-enabled regions or externally imported orders are never charged.</p>
+      </details>
+      <details>
+        <summary>Which Admin API changes break on January 1, 2027 vs. only when upgrading to <code>2027-01</code>?</summary>
+        <p>Per the <a href="https://shopify.dev/changelog/release-notes/2027-01.md" target="_blank" rel="noopener noreferrer">Shopify 2027-01 Release Notes</a>, <code>automaticDiscounts</code> removal, <code>marketCurrencySettingsUpdate</code> removal, <code>source_identifier &gt; 255</code> rejection (GraphQL <code>INVALID</code> / REST <code>422</code>), and REST Gift Card <code>line_item_id</code> becoming read-only (ignored without error) apply <strong>only when you upgrade to 2027-01 or newer</strong> — apps staying on <code>2026-10</code> do not break on Jan 1. Only <code>abandonedCheckoutUrl</code> requiring all 4 Level 2 Protected Customer Data permissions (name, email, phone, address) applies across all supported versions (Dec 1, 2026 for public apps; Jan 1, 2027 for non-public apps; Partner custom apps are granted by default; merchant-built custom apps require Grow+).</p>
+      </details>
+      <p id="affiliateDisclosure" class="muted" style="margin-top:14px;"></p>
+    </section>
+  </div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/affiliates.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
